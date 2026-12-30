@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "facility",
+  "name": "Facility",
+  "description": "Owns operational premises, measured layouts, usable spaces, circulation networks, protective restrictions and qualified space and passage eligibility.",
+  "kind": "capability",
+  "subtype": "service",
+  "classification": "domain",
+  "ownership": "domain",
+  "designRecord": "docs/capabilities/facility/capability-record.md",
+  "provides": [
+    {
+      "id": "facility-layout",
+      "type": "service",
+      "description": "Scoped premises hierarchy, calibrated geometry, declared capacity and revisioned space information."
+    },
+    {
+      "id": "zone-governance",
+      "type": "service",
+      "description": "Stewardship, disclosure, space-use constraints, protective restrictions and independent reopening."
+    },
+    {
+      "id": "circulation-network",
+      "type": "service",
+      "description": "Measured directional topology, movement classes, dimensions and effective constraints."
+    },
+    {
+      "id": "passage-eligibility",
+      "type": "service",
+      "description": "Qualified space and passage eligibility, candidate routes, evidence freshness and generation fencing; not a safety certification."
+    },
+    {
+      "id": "layout-publication",
+      "type": "service",
+      "description": "Draft validation, competent attestation, independent approval, scheduled or atomic activation and historical corrections."
+    },
+    {
+      "id": "facility-interrogation",
+      "type": "service",
+      "description": "Scoped native site, space, evidence and measure queries, portable data, jobs and receipts."
+    },
+    {
+      "id": "facility-events",
+      "type": "event",
+      "description": "Versioned committed facts and qualification invalidation."
+    },
+    {
+      "id": "facility-presentation",
+      "type": "presentation",
+      "description": "Separable, themed adaptive workspace, calibrated plan viewer/editor, space picker, qualification and restriction controls, approvals and accessible structured editing alternatives."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Source-owned contextual Facility help."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Source-owned Facility interface and error messages."
+    }
+  ],
+  "requires": [
+    {
+      "id": "identity",
+      "interface": "standing-query",
+      "optional": false,
+      "scope": "Protected caller standing",
+      "rationale": "Current principal standing and tenant/group scope."
+    },
+    {
+      "id": "authentication",
+      "interface": "authentication-assertion",
+      "optional": false,
+      "scope": "Protected caller assurance",
+      "rationale": "Qualified principal, session/service identity and authentication recency."
+    },
+    {
+      "id": "authorisation",
+      "interface": "access-decision",
+      "optional": false,
+      "scope": "Resource authority",
+      "rationale": "Current scoped permission, delegation and revocation decision."
+    },
+    {
+      "id": "clock",
+      "interface": "current-time",
+      "optional": false,
+      "scope": "Temporal qualification",
+      "rationale": "Qualified current UTC time."
+    },
+    {
+      "id": "clock",
+      "interface": "time-zone-interpretation",
+      "optional": false,
+      "scope": "Civil windows",
+      "rationale": "Explicit time-zone and DST interpretation."
+    },
+    {
+      "id": "configuration",
+      "interface": "setting-declaration",
+      "optional": false,
+      "scope": "Configuration",
+      "rationale": "Declare Facility-owned settings."
+    },
+    {
+      "id": "configuration",
+      "interface": "effective-settings",
+      "optional": false,
+      "scope": "Configuration",
+      "rationale": "Resolve validated effective settings and provenance."
+    },
+    {
+      "id": "random-signature",
+      "interface": "generate-uuid",
+      "optional": false,
+      "scope": "Owned identifiers",
+      "rationale": "Opaque unique domain IDs."
+    },
+    {
+      "id": "error-normalisation",
+      "interface": "normalise-error",
+      "optional": false,
+      "scope": "Public errors",
+      "rationale": "Source-owned catalogue and safe outcome projection."
+    },
+    {
+      "id": "audit",
+      "interface": "evidence-intake",
+      "optional": false,
+      "scope": "Accountable evidence",
+      "rationale": "Independent custody of durable attributable assertions."
+    },
+    {
+      "id": "logging",
+      "interface": "diagnostic-intake",
+      "optional": false,
+      "scope": "Operational diagnostics",
+      "rationale": "Structured sanitised diagnostic receipt."
+    },
+    {
+      "id": "message-queue",
+      "interface": "message-handoff",
+      "optional": false,
+      "scope": "Committed events",
+      "rationale": "Durable source outbox handoff and qualified receipt."
+    },
+    {
+      "id": "workflow",
+      "interface": "procedure-requirement-evidence",
+      "optional": true,
+      "scope": "Binding procedure evidence",
+      "rationale": "Independently verifiable source-bound procedure completion.",
+      "absenceMode": "Refuse affected operation without current required evidence; authorised protective action follows its binding rule."
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "qualified-constraint",
+      "optional": true,
+      "scope": "Applicable regulated operation",
+      "rationale": "Qualified jurisdiction and binding legal constraints.",
+      "absenceMode": "Refuse affected operation if required qualification is unknown."
+    },
+    {
+      "id": "privacy",
+      "interface": "disclosure-constraint",
+      "optional": true,
+      "scope": "Applicable protected disclosure",
+      "rationale": "Qualified privacy constraint.",
+      "absenceMode": "Refuse affected disclosure requiring unavailable qualification."
+    },
+    {
+      "id": "privacy",
+      "interface": "retention-coordination",
+      "optional": true,
+      "scope": "Applicable disposition",
+      "rationale": "Qualified retention, hold and rights handling.",
+      "absenceMode": "Refuse affected disposition if hold/rights status unknown."
+    },
+    {
+      "id": "integrations",
+      "interface": "adapter-registration",
+      "optional": true,
+      "scope": "External observation or file adapter mode",
+      "rationale": "Verified provider identity and registered adapter.",
+      "absenceMode": "Manual measured plans remain available; external mode unavailable."
+    },
+    {
+      "id": "integrations",
+      "interface": "provider-operation",
+      "optional": true,
+      "scope": "External observation or file adapter mode",
+      "rationale": "Qualified observation or source exchange.",
+      "absenceMode": "Selected provider-dependent qualification unavailable."
+    },
+    {
+      "id": "content-security",
+      "interface": "assessment-request",
+      "optional": true,
+      "scope": "Imported bytes",
+      "rationale": "Request bounded source content assessment.",
+      "absenceMode": "File import unavailable; native manual editor remains."
+    },
+    {
+      "id": "content-security",
+      "interface": "eligibility",
+      "optional": true,
+      "scope": "Imported bytes",
+      "rationale": "Verified scan eligibility for immutable source.",
+      "absenceMode": "Unqualified source not imported or exposed."
+    },
+    {
+      "id": "storage",
+      "interface": "file-placement",
+      "optional": true,
+      "scope": "File import/export mode",
+      "rationale": "Scoped byte placement.",
+      "absenceMode": "File-based mode unavailable; native manual editor remains."
+    },
+    {
+      "id": "storage",
+      "interface": "file-delivery",
+      "optional": true,
+      "scope": "File import/export mode",
+      "rationale": "Scoped byte retrieval and delivery.",
+      "absenceMode": "File-based mode unavailable; native manual editor remains."
+    },
+    {
+      "id": "storage",
+      "interface": "byte-integrity",
+      "optional": true,
+      "scope": "File import/export mode",
+      "rationale": "Verify immutable scanned source bytes.",
+      "absenceMode": "File-based mode unavailable; native manual editor remains."
+    },
+    {
+      "id": "scheduler",
+      "interface": "schedule-registration",
+      "optional": true,
+      "scope": "Selected durable triggers",
+      "rationale": "Due-work trigger registration.",
+      "absenceMode": "Native worker and admission checks remain; scheduler-triggered mode unavailable."
+    },
+    {
+      "id": "notifications",
+      "interface": "notice-intake",
+      "optional": true,
+      "scope": "Selected notices",
+      "rationale": "Qualified notice intake and receipt.",
+      "absenceMode": "Optional notices disabled; required notice-dependent operation refused."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-read",
+      "optional": true,
+      "scope": "Advisory summaries",
+      "rationale": "Scoped derived read.",
+      "absenceMode": "Read authoritative source."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-write",
+      "optional": true,
+      "scope": "Advisory summaries",
+      "rationale": "Scoped derived cache write.",
+      "absenceMode": "Read authoritative source."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-invalidation",
+      "optional": true,
+      "scope": "Advisory summaries",
+      "rationale": "Scoped cache invalidation.",
+      "absenceMode": "Bypass cache unless current generation/disclosure enforced."
+    },
+    {
+      "id": "observability",
+      "interface": "signal-intake",
+      "optional": true,
+      "scope": "Operational telemetry",
+      "rationale": "Qualified metric and readiness signal delivery.",
+      "absenceMode": "Telemetry coverage degraded; source readiness remains qualified."
+    },
+    {
+      "id": "theme-manager",
+      "interface": "effective-theme",
+      "optional": true,
+      "scope": "Selected presentation",
+      "rationale": "Host semantic theme and accessible preferences.",
+      "absenceMode": "Headless mode only."
+    },
+    {
+      "id": "ui",
+      "interface": "component-library",
+      "optional": true,
+      "scope": "Selected presentation",
+      "rationale": "Shared accessible presentation primitives.",
+      "absenceMode": "Headless mode only."
+    },
+    {
+      "id": "ui",
+      "interface": "interaction-primitives",
+      "optional": true,
+      "scope": "Selected presentation",
+      "rationale": "Shared accessible filtering, navigation and disclosure controls.",
+      "absenceMode": "Headless mode only."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "asset",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "attendance",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "audit",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "authentication",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "authorisation",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "booking",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "caching",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "clock",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "configuration",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "content-security",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "error-normalisation",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "events",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "export",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "help",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "iam-integration",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "identity",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "integrations",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "inventory",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "legal-compliance",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "localisation",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "location",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "logging",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "logistics",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "manufacturing",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "message-queue",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "notifications",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "observability",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "office",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "privacy",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "quality",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "reporting",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "scheduler",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "search",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "storage",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "theme-manager",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "ui",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "random-signature",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "warehouse",
+      "type": "information-exchange",
+      "rationale": "Cooperate through source-owned public boundaries; see canonical record."
+    },
+    {
+      "target": "workflow",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    },
+    {
+      "target": "workforce-scheduling",
+      "type": "information-exchange",
+      "rationale": "Scoped cooperation through public interfaces; ownership and selected-mode contract requirements are defined in the Facility specification."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0002",
+    "ADR-0006",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0017",
+    "ADR-0018",
+    "ADR-0019",
+    "ADR-0021",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": [
+    {
+      "description": "Policy discovery registration",
+      "reason": "ADR-0018 defines Policy authority and the Facility specification defines the qualified policy evidence contract; the accepted discovery inventory does not yet register Policy. Resolve the accepted provider at integration; no outstanding Facility scope or functional decision."
+    }
+  ]
+}
